@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Música dos Anos 80</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-pink: #ff00cc;
+    --neon-blue: #00f5ff;
+    --neon-yellow: #ffee00;
+    --neon-green: #00ff88;
+    --dark: #050010;
+    --purple: #1a0033;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--dark);
+    font-family: 'Share Tech Mono', monospace;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 16px; height: 16px;
+    border: 2px solid var(--neon-pink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease;
+    box-shadow: 0 0 10px var(--neon-pink);
+  }
+
+  /* Scanlines overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      linear-gradient(rgba(0,245,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    perspective: 500px;
+    pointer-events: none;
+    z-index: 0;
+    animation: gridMove 8s linear infinite;
+  }
+
+  @keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 0 50px; }
+  }
+
+  /* ====== HERO SECTION ====== */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-sun {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 250px;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(to top, #ff6600, #ff00cc, #cc00ff);
+    box-shadow: 0 0 60px #ff00cc, 0 0 120px #ff006680;
+    overflow: hidden;
+    animation: sunPulse 4s ease-in-out infinite;
+  }
+
+  .hero-sun::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      transparent 0px,
+      transparent 18px,
+      var(--dark) 18px,
+      var(--dark) 22px
+    );
+    animation: sunLines 0.5s steps(1) infinite;
+  }
+
+  @keyframes sunPulse {
+    0%, 100% { box-shadow: 0 0 60px #ff00cc, 0 0 120px #ff006680; }
+    50% { box-shadow: 0 0 100px #ff00cc, 0 0 200px #ff00cc80; }
+  }
+
+  @keyframes sunLines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 22px; }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+    animation: titleAppear 1.5s ease-out forwards;
+  }
+
+  .hero-title .line1 {
+    display: block;
+    color: var(--neon-yellow);
+    text-shadow:
+      0 0 10px var(--neon-yellow),
+      0 0 30px var(--neon-yellow),
+      0 0 60px #ff8800;
+    animation: flicker 5s infinite 2s;
+  }
+
+  .hero-title .line2 {
+    display: block;
+    color: var(--neon-pink);
+    text-shadow:
+      0 0 10px var(--neon-pink),
+      0 0 30px var(--neon-pink),
+      0 0 60px var(--neon-pink);
+    font-size: 0.5em;
+    letter-spacing: 0.5em;
+    margin-top: 0.5rem;
+    animation: flicker 7s infinite 3s;
+  }
+
+  @keyframes titleAppear {
+    from { opacity: 0; transform: translateY(-50px) scale(0.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.4; }
+    97% { opacity: 1; }
+    98% { opacity: 0.2; }
+    99% { opacity: 1; }
+  }
+
+  .hero-subtitle {
+    font-size: clamp(0.8rem, 2vw, 1.2rem);
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    letter-spacing: 0.3em;
+    margin-top: 1.5rem;
+    animation: fadeInUp 1.5s ease-out 0.5s both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--neon-green);
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    animation: bounce 2s infinite;
+    text-shadow: 0 0 10px var(--neon-green);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+  }
+
+  /* ====== SECTIONS ====== */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--neon-pink), transparent);
+    box-shadow: 0 0 10px var(--neon-pink);
+  }
+
+  .pink { color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); }
+  .blue { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
+  .yellow { color: var(--neon-yellow); text-shadow: 0 0 20px var(--neon-yellow); }
+  .green { color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green); }
+
+  /* ====== ARTISTS GRID ====== */
+  .artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .artist-card {
+    background: linear-gradient(135deg, rgba(255,0,204,0.1), rgba(0,245,255,0.05));
+    border: 1px solid rgba(255,0,204,0.3);
+    border-radius: 4px;
+    padding: 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .artist-card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-pink));
+    z-index: -1;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background-size: 400%;
+    animation: borderAnim 3s linear infinite;
+  }
+
+  @keyframes borderAnim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .artist-card:hover::before { opacity: 1; }
+  .artist-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(255,0,204,0.4);
+  }
+
+  .artist-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: iconFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .artist-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px var(--neon-yellow);
+    margin-bottom: 0.5rem;
+  }
+
+  .artist-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  /* ====== GENRES ====== */
+  .genres-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .genre-tag {
+    background: transparent;
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 0.6rem 1.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-shadow: 0 0 10px var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0,245,255,0.2), inset 0 0 10px rgba(0,245,255,0.05);
+    position: relative;
+    overflow: hidden;
+    animation: tagAppear 0.5s ease both;
+  }
+
+  .genre-tag:nth-child(1) { animation-delay: 0.1s; }
+  .genre-tag:nth-child(2) { animation-delay: 0.2s; }
+  .genre-tag:nth-child(3) { animation-delay: 0.3s; }
+  .genre-tag:nth-child(4) { animation-delay: 0.4s; }
+  .genre-tag:nth-child(5) { animation-delay: 0.5s; }
+  .genre-tag:nth-child(6) { animation-delay: 0.6s; }
+  .genre-tag:nth-child(7) { animation-delay: 0.7s; }
+
+  @keyframes tagAppear {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .genre-tag::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,245,255,0.3), transparent);
+    transition: left 0.4s;
+  }
+
+  .genre-tag:hover::after { left: 100%; }
+  .genre-tag:hover {
+    background: rgba(0,245,255,0.15);
+    box-shadow: 0 0 30px rgba(0,245,255,0.6), inset 0 0 20px rgba(0,245,255,0.1);
+    transform: scale(1.05);
+  }
+
+  /* ====== ALBUMS ====== */
+  .albums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .album-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .album-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    border: 2px solid rgba(255,238,0,0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .album-card:nth-child(1) .album-cover { background: linear-gradient(135deg, #1a0033, #660066); }
+  .album-card:nth-child(2) .album-cover { background: linear-gradient(135deg, #001a33, #003366); }
+  .album-card:nth-child(3) .album-cover { background: linear-gradient(135deg, #1a1a00, #336600); }
+  .album-card:nth-child(4) .album-cover { background: linear-gradient(135deg, #33001a, #660033); }
+
+  .album-cover::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent 0deg, rgba(255,255,255,0.1) 60deg, transparent 120deg);
+    animation: vinylSpin 4s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .album-card:hover .album-cover::after { opacity: 1; }
+  .album-card:hover .album-cover {
+    box-shadow: 0 0 40px rgba(255,238,0,0.5);
+    border-color: var(--neon-yellow);
+  }
+
+  @keyframes vinylSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .album-info {
+    padding: 1rem;
+    background: rgba(0,0,0,0.6);
+  }
+
+  .album-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--neon-yellow);
+    margin-bottom: 0.3rem;
+  }
+
+  .album-artist {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ====== CURIOSIDADES ====== */
+  .facts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .fact-item {
+    border-left: 3px solid var(--neon-green);
+    padding: 1rem 1.5rem;
+    background: rgba(0,255,136,0.05);
+    transition: all 0.3s;
+  }
+
+  .fact-item:hover {
+    background: rgba(0,255,136,0.1);
+    box-shadow: inset 0 0 20px rgba(0,255,136,0.1);
+    transform: translateX(5px);
+  }
+
+  .fact-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--neon-green);
+    text-shadow: 0 0 20px var(--neon-green);
+    font-weight: 900;
+  }
+
+  .fact-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-top: 0.3rem;
+  }
+
+  /* ====== DIVIDER ====== */
+  .neon-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-pink), var(--neon-blue), transparent);
+    box-shadow: 0 0 10px var(--neon-pink);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ====== FOOTER ====== */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255,0,204,0.5);
+    letter-spacing: 0.3em;
+    animation: flicker 8s infinite;
+  }
+
+  /* ====== VHS INTRO OVERLAY ====== */
+  .vhs-intro {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: vhsFade 3s ease forwards;
+  }
+
+  .vhs-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    color: var(--neon-blue);
+    letter-spacing: 0.5em;
+    text-shadow: 0 0 20px var(--neon-blue);
+    animation: vhsText 2.5s ease forwards;
+  }
+
+  @keyframes vhsFade {
+    0%, 60% { opacity: 1; pointer-events: all; }
+    100% { opacity: 0; pointer-events: none; }
+  }
+
+  @keyframes vhsText {
+    0% { opacity: 0; transform: scaleX(1.5); }
+    30% { opacity: 1; transform: scaleX(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Floating music notes */
+  .notes-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .note {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: noteFloat linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes noteFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 600px) {
+    .hero-sun { width: 300px; height: 150px; bottom: -50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- VHS Intro -->
+<div class="vhs-intro">
+  <div class="vhs-text">▶ PLAY</div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Floating notes -->
+<div class="notes-container" id="notes"></div>
+
+<!-- ======= HERO ======= -->
+<div class="hero">
+  <div class="hero-sun"></div>
+  <h1 class="hero-title">
+    <span class="line1">ANOS 80</span>
+    <span class="line2">A ERA DA MÚSICA</span>
+  </h1>
+  <p class="hero-subtitle">// SINTETIZADORES · NEON · ROCK · POP //</p>
+  <div class="scroll-hint">▼ SCROLL ▼</div>
+</div>
+
+<div class="neon-divider"></div>
+
+<!-- ======= ARTISTAS ======= -->
+<section id="artistas">
+  <h2 class="section-title pink">ARTISTAS ICÓNICOS</h2>
+  <div class="artists-grid">
+    <div class="artist-card">
+      <span class="artist-icon">🕺</span>
+      <div class="artist-name">MICHAEL JACKSON</div>
+      <div class="artist-desc">O Rei do Pop. Thriller (1982) tornou-se o álbum mais vendido de sempre.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">👑</span>
+      <div class="artist-name">MADONNA</div>
+      <div class="artist-desc">A Rainha do Pop. Redefiniu a moda e a música com Like a Virgin.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">🎸</span>
+      <div class="artist-name">PRINCE</div>
+      <div class="artist-desc">Génio musical. Purple Rain (1984) misturou rock, funk e soul.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">🤘</span>
+      <div class="artist-name">BON JOVI</div>
+      <div class="artist-desc">Rock americano. Livin' on a Prayer tornou-se hino de uma geração.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">⚡</span>
+      <div class="artist-name">QUEEN</div>
+      <div class="artist-desc">Freddie Mercury e os seus companheiros dominaram os palcos do mundo.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">🎤</span>
+      <div class="artist-name">WHITNEY HOUSTON</div>
+      <div class="artist-desc">Uma voz única. Greatest Love of All ficou gravada para sempre.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">🌟</span>
+      <div class="artist-name">DAVID BOWIE</div>
+      <div class="artist-desc">Camaleão do rock. Let's Dance dominou as pistas de dança.</div>
+    </div>
+    <div class="artist-card">
+      <span class="artist-icon">💜</span>
+      <div class="artist-name">DURAN DURAN</div>
+      <div class="artist-desc">New Wave britânico. Ícones do estilo e do synth-pop dos anos 80.</div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ======= GÉNEROS ======= -->
+<section id="generos">
+  <h2 class="section-title blue">GÉNEROS MUSICAIS</h2>
+  <div class="genres-list">
+    <div class="genre-tag">🎹 SYNTH-POP</div>
+    <div class="genre-tag">🎸 HARD ROCK</div>
+    <div class="genre-tag">🕺 NEW WAVE</div>
+    <div class="genre-tag">🎤 POP</div>
+    <div class="genre-tag">🥁 HEAVY METAL</div>
+    <div class="genre-tag">🎷 R&B / SOUL</div>
+    <div class="genre-tag">🎧 HIP-HOP</div>
+    <div class="genre-tag">💃 DANCE / EURODISCO</div>
+    <div class="genre-tag">🔊 PUNK ROCK</div>
+    <div class="genre-tag">🎺 FUNK</div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ======= ÁLBUNS ======= -->
+<section id="albuns">
+  <h2 class="section-title yellow">ÁLBUNS MARCANTES</h2>
+  <div class="albums-grid">
+    <div class="album-card">
+      <div class="album-cover">🎃</div>
+      <div class="album-info">
+        <div class="album-title">THRILLER</div>
+        <div class="album-artist">Michael Jackson · 1982</div>
+      </div>
+    </div>
+    <div class="album-card">
+      <div class="album-cover">🟣</div>
+      <div class="album-info">
+        <div class="album-title">PURPLE RAIN</div>
+        <div class="album-artist">Prince · 1984</div>
+      </div>
+    </div>
+    <div class="album-card">
+      <div class="album-cover">🔥</div>
+      <div class="album-info">
+        <div class="album-title">BACK IN BLACK</div>
+        <div class="album-artist">AC/DC · 1980</div>
+      </div>
+    </div>
+    <div class="album-card">
+      <div class="album-cover">💿</div>
+      <div class="album-info">
+        <div class="album-title">LIKE A VIRGIN</div>
+        <div class="album-artist">Madonna · 1984</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ======= CURIOSIDADES ======= -->
+<section id="curiosidades">
+  <h2 class="section-title green">CURIOSIDADES</h2>
+  <div class="facts-list">
+    <div class="fact-item">
+      <div class="fact-number">01</div>
+      <div class="fact-text">O videoclip de Thriller de Michael Jackson durou 14 minutos — uma verdadeira curta-metragem que revolucionou o formato de videoclip.</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-number">02</div>
+      <div class="fact-text">O canal MTV foi lançado em 1981 e transformou completamente a forma como as pessoas consumiam música, tornando a imagem tão importante quanto o som.</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-number">03</div>
+      <div class="fact-text">O sintetizador Roland TB-303 foi um fracasso comercial nos anos 80 — mais tarde tornou-se a base do acid house e da música eletrónica moderna.</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-number">04</div>
+      <div class="fact-text">O Live Aid em 1985 reuniu mais de 1,5 bilhão de espectadores em 160 países — o maior concerto de sempre para arrecadar fundos para a Etiópia.</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-number">05</div>
+      <div class="fact-text">O Walkman da Sony (lançado em 1979) atingiu o pico de popularidade nos anos 80, permitindo pela primeira vez ouvir música privada em qualquer lugar.</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-number">06</div>
+      <div class="fact-text">Os cabelos volumosos, roupas coloridas e maquilhagem exagerada não eram só moda — eram uma declaração política de liberdade e individualismo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<div class="neon-divider"></div>
+<footer>
+  <p class="footer-text">© 1980–1989 · A DÉCADA QUE MUDOU A MÚSICA · ◼◼◼</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  // Floating music notes
+  const notesContainer = document.getElementById('notes');
+  const noteSymbols = ['♩','♪','♫','♬','🎵','🎶'];
+  const colors = ['#ff00cc','#00f5ff','#ffee00','#00ff88'];
+
+  function createNote() {
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.textContent = noteSymbols[Math.floor(Math.random() * noteSymbols.length)];
+    note.style.left = Math.random() * 100 + 'vw';
+    note.style.color = colors[Math.floor(Math.random() * colors.length)];
+    note.style.animationDuration = (8 + Math.random() * 12) + 's';
+    note.style.animationDelay = (Math.random() * 5) + 's';
+    note.style.fontSize = (1 + Math.random() * 2) + 'rem';
+    notesContainer.appendChild(note);
+    setTimeout(() => note.remove(), 20000);
+  }
+
+  setInterval(createNote, 600);
+
+  // Card hover cursor effect
+  document.querySelectorAll('.artist-card, .album-card, .genre-tag').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+      cursor.style.background = 'rgba(255,0,204,0.2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      cursor.style.background = 'transparent';
+    });
+  });
+
+  // Intersection observer for fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.artist-card, .album-card, .fact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
